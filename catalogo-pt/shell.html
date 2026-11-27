@@ -1,0 +1,215 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capabilities PT</title>
+<style>
+@property --arc{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#0e0f12;--card:#17181c;--bubble:#1b1c21;--tx:#f0f0f2;--tx2:#bcbdc2;--tx3:#8a8b92;--tx4:#5d5e65;--st:#2a2b31;
+--blue:#5b8cff;--orange:#db704b;--purple:#9e94d5;--green:#55a583;--red:#e75e78;--cyan:#6f9ba6;--yellow:#c08532}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,system-ui,sans-serif}
+button{font:inherit;color:inherit}.col{max-width:1228px;margin:0 auto;padding:0 24px}
+.tabs{display:flex;gap:26px;padding:26px 24px 0;max-width:1228px;margin:auto;font-size:19px;color:var(--tx3)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 2px;cursor:pointer;color:var(--tx3);font-size:19px}.tabs button.on{color:var(--tx);border-color:var(--tx)}.tabs sup{font-size:12px;margin-left:5px;color:var(--tx3)}
+.search{display:flex;align-items:center;gap:10px;min-height:40px;margin-top:18px;border:1px solid var(--st);border-radius:16px;background:var(--card);padding:0 14px}
+.search .b{font-size:12px;background:#22232a;color:var(--tx3);padding:2px 9px;border-radius:6px}.search input{flex:1;min-width:80px;background:none;border:0;outline:0;color:var(--tx);font-size:16px;padding:9px 0}
+.act-row{display:flex;gap:14px;align-items:center;color:var(--tx2);font-size:13px;flex-wrap:wrap}.act-row button{background:none;border:0;cursor:pointer;color:var(--tx2);padding:4px}.act-row button:hover{color:#fff}.act-row .u{text-decoration:underline}
+.sw{width:34px;height:20px;border-radius:99px;background:#2d2e35;position:relative;cursor:pointer;border:0;padding:0}.sw::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#ddd;transition:.15s}.sw.on{background:#3b82f6}.sw.on::after{left:17px}
+.fr{display:flex;align-items:center;gap:15px;padding:16px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+.seg{display:flex;background:#222328;border-radius:9px;padding:3px;flex:none}.seg button{background:none;border:0;color:var(--tx3);padding:6px 12px;border-radius:7px;cursor:pointer}.seg button.on{background:var(--bg);color:var(--tx);box-shadow:0 0 0 1px var(--st)}
+.chips{display:flex;gap:10px;align-items:center;overflow-x:auto;flex:1;padding:4px 0;scrollbar-width:none}
+.chip{border:1px solid var(--st);background:none;color:var(--tx2);border-radius:7px;padding:3px 11px;font-size:13px;cursor:pointer;white-space:nowrap}.chip.on{background:#fff;color:#000;border-color:#fff;font-weight:500}
+.sl{color:var(--tx4)}.cnt{color:var(--tx3);font-size:12px;white-space:nowrap}
+.hd{display:flex;justify-content:space-between;align-items:end;padding:48px 20px 20px}.hd h2{margin:0;font-size:1.4rem;font-weight:600;letter-spacing:-.025em}.hd p{margin:6px 0 0;font-size:13px;color:var(--tx3)}
+.hd a{color:var(--tx2);cursor:pointer;font-size:13px}.hd a:hover{color:#fff}.first .hd{padding-top:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;cursor:pointer;min-width:0;background:radial-gradient(140% 100% at 0% 0%,color-mix(in srgb,var(--ac) 11%,transparent),transparent 70%) var(--bubble)}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--arc),transparent 0deg,#fff 60deg,transparent 130deg);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;-webkit-mask-composite:xor;animation:spin 3s linear infinite}
+.card:hover::after{opacity:1}@keyframes spin{to{--arc:360deg}}
+.card .im{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;background:#222}
+.strip{display:flex;gap:6px;padding:8px 12px 0}.strip img{flex:1 1 0;min-width:0;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--st);background:#15161a}
+.strip-l{font-size:11px;color:#8fb0ff;padding:8px 12px 0}
+.cp{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{margin:0;font-size:18px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--tx3)}.meta .a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds{font-size:12px;color:var(--tx2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto;padding:0 12px 12px}.tag{font-size:11px;border:1px solid var(--st);color:var(--tx3);border-radius:5px;padding:1px 7px}
+.tag.official{color:#9ff0c0;border-color:#2c5f45}.tag.verified{color:#ffd37a;border-color:#6a5628}.tag.sh{color:#8fb0ff;border-color:#35457a}
+.btn{border:1px solid var(--st);background:#23242b;border-radius:6px;padding:3px 11px;font-size:12px;cursor:pointer;color:var(--tx)}.btn:hover{background:#2c2d35}.btn.pri{background:#fff;color:#000;border-color:#fff}.btn[disabled]{opacity:.6;cursor:default}.btn.ok{color:#9ff0c0;border-color:#2c5f45;background:none}.btn.up{color:#ffd37a;border-color:#6a5628;background:none}
+.card .abtn{margin-left:auto}
+.hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:300px;padding:26px;border-radius:12px;overflow:hidden;cursor:pointer;background:radial-gradient(140% 100% at 0% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 70%) var(--bubble)}
+.slide img{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%)}
+.slide .t{position:relative;max-width:55%}.slide h3{font-size:2rem;margin:10px 0;line-height:1.15}.slide .ds{-webkit-line-clamp:5;font-size:14px}
+.dots{display:flex;justify-content:center;gap:6px;padding-top:12px}.dots i{width:6px;height:6px;border-radius:9px;background:var(--tx4);transition:.2s}.dots i.on{width:18px;background:#fff}
+.more{display:block;margin:28px auto;background:none;border:0;color:var(--tx2);cursor:pointer;font-size:14px}.more:hover{color:#fff}
+.note{margin:18px 0 0;padding:10px 14px;border-radius:8px;background:#201d2e;border-left:3px solid #c08532;color:var(--tx2);font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--tx3)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--st);border-radius:14px;max-width:1100px;width:94vw;padding:0}dialog::backdrop{background:#000a}
+.dc{padding:24px;max-height:88vh;overflow:auto}.dc h2{margin:0 0 6px;font-size:1.6rem}.dc h4{margin:22px 0 8px;font-size:15px}.dc .x{float:right;background:none;border:0;color:var(--tx2);font-size:22px;cursor:pointer}
+.dc a{color:#8fb0ff}.dc p{color:var(--tx2)}.dc .pt{color:var(--tx);font-size:15px}.fl{margin:0;padding-left:20px;color:var(--tx2);font-size:14px;line-height:1.65}.fl li{margin:5px 0}
+.sh{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0;padding-bottom:8px}.sh img{flex:0 0 calc((100% - 24px)/3);width:calc((100% - 24px)/3);aspect-ratio:16/10;object-fit:cover;object-position:top;scroll-snap-align:start;border-radius:8px;border:1px solid var(--st);cursor:zoom-in;background:#15161a}
+.sh.few{overflow:visible}.sh.few img{flex:1 1 0;width:auto;min-width:0;aspect-ratio:auto;max-height:520px;object-fit:contain}.sh img.big{flex:0 0 100%!important;width:100%!important;aspect-ratio:auto!important;max-height:none!important;cursor:zoom-out}
+.cr{display:flex;flex-wrap:wrap;gap:6px}.dc code{background:#23242b;border:1px solid var(--st);border-radius:5px;padding:1px 7px;font-size:12px;color:#cfd2ff}
+.ib{position:relative;margin:10px 0}.it{font-size:13px;color:var(--tx2);margin-bottom:4px}.ip{margin:0;background:#0b0c0f;border:1px solid var(--st);border-radius:8px;padding:12px 74px 12px 12px;white-space:pre-wrap;word-break:break-word;font-size:12px;color:#d6d8e0;max-height:220px;overflow:auto;font-family:ui-monospace,Menlo,monospace}
+.cb{position:absolute;right:8px;top:30px;background:#fff;color:#000;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.star{position:absolute;top:8px;right:8px;z-index:3;width:30px;height:30px;border-radius:50%;border:0;background:#000a;color:#ddd;font-size:17px;line-height:30px;padding:0;cursor:pointer;backdrop-filter:blur(4px)}.star:hover{color:#ffd37a;background:#000d}.star.on{color:#ffc43d}.dc .star{position:static;display:inline-block;margin-left:10px;vertical-align:middle;background:#23242b}.slide .star{top:14px;right:14px}
+.msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:8px 16px;border-radius:9px;font-size:13px;z-index:99;max-width:80vw}.msg.err{background:#e75e78;color:#fff}
+</style>
+<div id="top"><div class="tabs" id="tabs"></div></div>
+<div class="col"><div class="search"><span class="b" id="scope"></span><input id="q"><div class="act-row" id="acts"></div></div>
+<div class="fr" id="fr"></div></div>
+<div class="col" id="app"><div class="empty">Carregando…</div></div>
+<dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+// ======== bridge to the Hermes plugin (parent window) ========
+const pend=new Map();let seq=0;
+const call=(kind,p={})=>new Promise((res,rej)=>{const id=++seq;pend.set(id,{res,rej});parent.postMessage({hp:1,id,kind,...p},'*');setTimeout(()=>{if(pend.has(id)){pend.delete(id);rej(new Error('tempo esgotado'))}},kind=='rpc'?600000:30000)});
+addEventListener('message',e=>{const m=e.data;if(!m||!m.hr)return;const p=pend.get(m.id);if(!p)return;pend.delete(m.id);m.ok?p.res(m.data):p.rej(new Error(m.error||'erro'))});
+const file=n=>call('file',{name:n}),rpc=(method,params)=>call('rpc',{method,params});
+const imgCache=new Map();
+const getImg=h=>{if(!imgCache.has(h))imgCache.set(h,call('img',{name:'img/'+h+'.jpg'}).catch(()=>''));return imgCache.get(h)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=en.target;io.unobserve(i);getImg(i.dataset.h).then(u=>{if(u)i.src=u;else i.style.display='none'})}}),{rootMargin:'300px'});
+const lazy=root=>root.querySelectorAll('img[data-h]:not([src])').forEach(i=>io.observe(i));
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const toast=(t,err)=>{const d=document.createElement('div');d.className='msg'+(err?' err':'');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),err?6000:2800)};
+
+// ======== state ========
+const TL={official:'Oficial',verified:'Verificado',community:'Comunidade'};
+const PC={desktop:['Desktop','Painéis, abas e telas do Hermes Desktop'],memory:['Memória','Provedores de memória e motores de contexto'],platform:['Plataformas','Adaptadores de mensagens e canais'],web:['Web e Navegador','Busca, extração e controle de navegador'],tools:['Ferramentas','Novas ferramentas que o agente pode chamar'],voice:['Voz','Fala, TTS e áudio em tempo real'],automation:['Automação','Hooks, gatilhos e automação de sessões'],models:['Modelos','Provedores de modelos e inferência'],general:['Geral','Plugins que cobrem várias áreas']};
+const AC=['--blue','--orange','--purple','--green','--red','--cyan','--yellow'];
+const S={tab:'plugins',meta:null,plugins:[],skills:[],tools:[],conns:[],mode:'c',sel:null,q:'',lim:60,catLim:8,
+  inst:{plugins:new Map(),skills:new Set(),conns:new Map(),tools:new Map()},auto:false,busy:new Set(),favs:new Set()};
+const fkey=(k,n)=>k+':'+n;
+async function loadFavs(){try{const a=JSON.parse(await file('favs.json'));S.favs=new Set(Array.isArray(a)?a:[])}catch(e){S.favs=new Set()}}
+let favSaving=Promise.resolve();
+function saveFavs(){const text=JSON.stringify([...S.favs].sort());favSaving=favSaving.then(()=>call('save',{name:'favs.json',text})).catch(e=>toast('Não consegui salvar os favoritos: '+e.message,1))}
+function toggleFav(k,n){const key=fkey(k,n);const on=!S.favs.has(key);on?S.favs.add(key):S.favs.delete(key);saveFavs();toast(on?'★ Adicionado aos favoritos':'Removido dos favoritos');
+  const dl=document.getElementById('dlg');render();if(dl.open&&dl._k)openItem(dl._k,dl._n)}
+const starBtn=(k,n)=>`<button class="star ${S.favs.has(fkey(k,n))?'on':''}" data-a="fav" data-k="${E(k)}" data-n="${E(n)}" title="${S.favs.has(fkey(k,n))?'Remover dos favoritos':'Favoritar'}">${S.favs.has(fkey(k,n))?'★':'☆'}</button>`;
+const pcat=c=>PC[c]?c:'general';
+const sents=t=>(t||'').split(/(?<=[.!?;])\s+/).filter(s=>s.length>2);
+const tierRank={official:0,verified:1,community:2};
+
+async function loadShards(files){const out=[];const parts=await Promise.all((files||[]).map(f=>file(f).then(JSON.parse)));parts.forEach(p=>out.push(...p));return out}
+async function refreshInstalled(){
+  const tasks=[
+    rpc('plugins.manage',{action:'list'}).then(r=>{S.inst.plugins=new Map((r.plugins||[]).map(p=>[p.name,p]));
+      (r.plugins||[]).forEach(p=>{if(p.key)S.inst.plugins.set(p.key,p)})}),
+    rpc('plugins.manage',{action:'auto_update'}).then(r=>{S.auto=!!(r&&(r.enabled??r.auto_apply??r.value))}),
+    rpc('skills.manage',{action:'list'}).then(r=>{S.inst.skills=new Set((r.skills||[]).map(s=>typeof s=='string'?s:s.name))}),
+    rpc('mcp.catalog',{}).then(r=>{S.inst.conns=new Map((r.servers||[]).map(s=>[s.name,s]))}),
+    rpc('toolsets.list',{}).then(r=>{S.inst.tools=new Map((r.toolsets||[]).map(s=>[s.name,s]))})];
+  await Promise.allSettled(tasks)}
+async function boot(){
+  try{S.meta=JSON.parse(await file('meta.json'))}catch(e){document.getElementById('app').innerHTML='<div class="empty">Dados ainda não gerados. Rode: <code>python3 ~/.hermes/catalogo-pt/build.py</code></div>';return}
+  const m=S.meta;
+  [S.plugins,S.skills,S.tools,S.conns]=await Promise.all([loadShards(m.plugins_files),loadShards(m.skills_files),file('tools.json').then(JSON.parse),file('connectors.json').then(JSON.parse)]);
+  S.plugins.sort((a,b)=>tierRank[a.k]-tierRank[b.k]||b.s-a.s||a.n.localeCompare(b.n));
+  await loadFavs();render();refreshInstalled().then(render)}
+
+// ======== install state helpers ========
+function pstate(p){const i=S.inst.plugins.get(p.n);return !i?'new':i.update_available?'up':'ok'}
+function actBtn(kind,x){const k=kind+':'+(x.n);const busy=S.busy.has(k);
+  if(kind=='p'){const st=pstate(x);const i=S.inst.plugins.get(x.n);
+    if(busy)return`<button class="btn abtn" disabled>…</button>`;
+    if(st=='up')return`<button class="btn up abtn" data-a="pup" data-n="${E(x.n)}">Atualizar</button>`;
+    if(st=='ok')return`<button class="btn ok abtn" disabled>${i&&i.source=='bundled'?'Incluído':'Instalado ✓'}</button>`;
+    return`<button class="btn pri abtn" data-a="pin" data-n="${E(x.n)}">Instalar</button>`}
+  if(kind=='s'){if(busy)return`<button class="btn abtn" disabled>…</button>`;
+    if(S.inst.skills.has(x.n))return`<button class="btn ok abtn" disabled>Instalada ✓</button>`;
+    return x.ic?`<button class="btn pri abtn" data-a="sin" data-n="${E(x.n)}">Instalar</button>`:''}
+  if(kind=='c'){const c=S.inst.conns.get(x.n);return c&&c.installed?`<button class="btn ok abtn" disabled>${c.enabled?'Ativo ✓':'Instalado'}</button>`:`<button class="btn abtn" data-a="ccp" data-n="${E(x.n)}">Copiar comando</button>`}
+  return''}
+
+// ======== cards ========
+function pcard(r,i){const ds=r.p||(r.f||'');
+  return`<article class="card" data-k="p" data-n="${E(r.n)}" style="--ac:var(${AC[i%7]})">${r.b?`<img class="im" data-h="${r.b}">`:''}${r.sc.length?`<div class="strip-l">${r.ss=='readme'?'🖼️ Imagens do README do autor':'📸 Prints de funcionamento'}</div><div class="strip">${r.sc.map(h=>`<img data-h="${h}">`).join('')}</div>`:''}<div class="cp"><h3>${E(r.t)}</h3><div class="meta"><span class="a">${E(r.m||'—')}</span>${r.s?`<span>★ ${r.s}</span>`:''}${r.v?`<span>v${E(r.v)}</span>`:''}</div><div class="ds">${E(ds)}</div></div><div class="tg"><span class="tag ${r.k}">${TL[r.k]||r.k}</span><span class="tag">${E(PC[pcat(r.c)][0])}</span>${actBtn('p',r)}</div></article>`}
+function scard(r,i){return`<article class="card" data-k="s" data-n="${E(r.n)}" style="--ac:var(${AC[i%7]})"><div class="cp"><h3>${E(r.n)}</h3><div class="meta"><span class="a">${E(r.au||r.src)}</span>${r.v?`<span>v${E(r.v)}</span>`:''}</div><div class="ds">${E(r.d||r.o||'(sem descrição)')}</div></div><div class="tg"><span class="tag sh">${E(r.src)}</span><span class="tag">${E(r.cl)}</span>${actBtn('s',r)}</div></article>`}
+function ccard(r,i){return`<article class="card" data-k="c" data-n="${E(r.n)}" style="--ac:var(${AC[i%7]})"><div class="cp"><h3>${E(r.n)}</h3><div class="ds">${E(r.d)}</div></div><div class="tg">${r.env.length?`<span class="tag">precisa de chave</span>`:'<span class="tag">sem chave</span>'}${actBtn('c',r)}</div></article>`}
+function tcard(r,i){const t=S.inst.tools.get(r.n);return`<article class="card" data-k="t" data-n="${E(r.n)}" style="--ac:var(${AC[i%7]})"><div class="cp"><h3>${E(r.n)}</h3><div class="ds">${E(r.d)}</div></div><div class="tg"><span class="tag">${r.tools.length} ferramentas</span>${t?`<span class="tag ${t.enabled?'official':''}">${t.enabled?'ativo':'desativado'}</span>`:''}</div></article>`}
+const sec=(t,b,items,fn,all,first)=>`<section class="${first?'first':''}"><header class="hd"><div><h2>${t}</h2><p>${b||''}</p></div>${all?`<a data-cat="${all}">Ver tudo →</a>`:''}</header><div class="grid">${items.map(fn).join('')}</div></section>`;
+
+// ======== views ========
+function chipsRow(rows){return`<button class="chip ${S.sel?'':'on'}" data-s="">Todos</button><span class="sl">/</span>`+rows.map(([k,l])=>`<button class="chip ${S.sel==k?'on':''}" data-s="${E(k)}">${E(l)}</button>`).join('')}
+function renderTabs(){const m=S.meta||{};const T=[['skills','Skills',m.skills?m.skills.total:''],['plugins','Plugins',m.plugins||''],['conns','Conectores',m.connectors||''],['tools','Ferramentas',m.tools||''],['favs','★ Favoritos',S.favs.size||'']];
+  document.getElementById('tabs').innerHTML=T.map(([k,l,n])=>`<button class="${S.tab==k?'on':''}" data-tab="${k}">${l}${n?`<sup>${Number(n).toLocaleString('pt-BR')}</sup>`:''}</button>`).join('')}
+function renderBar(){const sc={skills:'Skills',plugins:'Plugins',conns:'Conectores',tools:'Ferramentas',favs:'Favoritos'}[S.tab];
+  document.getElementById('scope').textContent=sc;document.getElementById('q').placeholder='Buscar '+sc.toLowerCase()+'…';
+  document.getElementById('acts').innerHTML=S.tab=='plugins'?`<span>Atualização automática</span><button class="sw ${S.auto?'on':''}" data-a="auto"></button><button data-a="upall">⟳ Atualizar tudo</button><button class="u" data-a="git">Instalar do Git</button><button data-a="refresh" title="Recarregar estado">↻</button>`:`<button data-a="refresh" title="Recarregar estado">↻</button>`;
+  const fr=document.getElementById('fr');
+  if(S.tab=='plugins')fr.innerHTML=`<div class="seg"><button data-m="c" class="${S.mode=='c'?'on':''}">▦ Categoria</button><button data-m="t" class="${S.mode=='t'?'on':''}">✓ Nível</button></div><div class="chips">${chipsRow(S.mode=='c'?Object.entries(PC).map(([k,v])=>[k,v[0]]):Object.entries(TL))}</div><span class="cnt" id="cnt"></span>`;
+  else if(S.tab=='skills'){const cats=[...new Map(S.skills.map(s=>[s.c,s.cl])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));fr.innerHTML=`<div class="chips">${chipsRow(cats)}</div><span class="cnt" id="cnt"></span>`}
+  else fr.innerHTML=`<div class="chips"></div><span class="cnt" id="cnt"></span>`}
+function render(){renderTabs();renderBar();const app=document.getElementById('app'),ql=S.q.toLowerCase();let h='',count=0;
+  if(S.tab=='plugins'){let L=S.plugins;if(S.sel)L=L.filter(r=>S.mode=='c'?pcat(r.c)==S.sel:r.k==S.sel);if(ql)L=L.filter(r=>(r.n+' '+r.t+' '+r.m+' '+r.p+' '+r.f).toLowerCase().includes(ql));count=L.length;
+    if(S.sel||ql){h=`<section class="first"><div class="hd"><div><h2>${ql?'Resultados':(S.mode=='c'?PC[S.sel][0]:TL[S.sel])}</h2><p>${L.length} plugins</p></div></div><div class="grid">${L.slice(0,S.lim).map(pcard).join('')}</div></section>${L.length>S.lim?'<button class="more" id="mo">Mostrar mais</button>':''}`}
+    else{const feat=S.plugins.filter(r=>r.k=='official'&&r.b).sort((a,b)=>(a.ft||99)-(b.ft||99)).slice(0,4);
+      h=`<section class="first"><header class="hd"><div><h2>Descubra Plugins</h2></div></header><div class="hero" id="hero">${feat.map((r,i)=>`<div class="slide" data-k="p" data-n="${E(r.n)}" style="--ac:var(${AC[i%7]})"><img data-h="${r.b}"><div class="t"><div class="meta">${E(r.m)}</div><h3>${E(r.t)}</h3><div class="ds">${E(r.p||r.f)}</div><div class="tg" style="padding:14px 0 0"><span class="tag ${r.k}">${TL[r.k]}</span>${actBtn('p',r)}</div></div></div>`).join('')}</div><div class="dots">${feat.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>`;
+      ['official','verified'].forEach(t=>{const it=S.plugins.filter(r=>r.k==t&&!feat.includes(r));if(it.length)h+=sec(t=='official'?'Plugins Oficiais':'Plugins Verificados',t=='official'?'Criados e mantidos pela Nous Research.':'Da empresa por trás da integração, verificados pela Nous.',it,pcard)});
+      const com=S.plugins.filter(r=>r.k=='community');Object.entries(PC).forEach(([k,[l,b]])=>{const it=com.filter(r=>pcat(r.c)==k);if(it.length)h+=sec(l,b,it.slice(0,S.catLim),pcard,it.length>S.catLim?k:'')});
+      count=S.plugins.length}}
+  else if(S.tab=='skills'){let L=S.skills;if(S.sel)L=L.filter(r=>r.c==S.sel);if(ql)L=L.filter(r=>(r.n+' '+r.d+' '+r.o+' '+r.tg.join(' ')).toLowerCase().includes(ql));count=L.length;
+    const big=S.meta.skills.big;
+    h=`<section class="first"><div class="hd"><div><h2>${ql?'Resultados':'Skills'}</h2><p>${L.length.toLocaleString('pt-BR')} skills traduzidas aqui</p></div></div><div class="grid">${L.slice(0,S.lim).map(scard).join('')}</div></section>${L.length>S.lim?'<button class="more" id="mo">Mostrar mais</button>':''}
+    <p class="note">O catálogo tem ${S.meta.skills.total.toLocaleString('pt-BR')} skills no total. ${big.toLocaleString('pt-BR')} vêm dos registros ClawHub e skills.sh e <b>ainda não estão traduzidas aqui</b> (a atualização automática traduz mais a cada rodada). <button class="btn" data-a="webskills">🔎 Buscar "${E(S.q||'…')}" nos registros online</button></p><div id="webres"></div>`}
+  else if(S.tab=='conns'){let L=S.conns;if(ql)L=L.filter(r=>(r.n+' '+r.d).toLowerCase().includes(ql));count=L.length;h=`<section class="first"><div class="hd"><div><h2>Conectores MCP</h2><p>Servidores aprovados pela Nous para o agente usar outros serviços.</p></div></div><div class="grid">${L.map(ccard).join('')}</div></section>`}
+  else if(S.tab=='favs'){const hit=r=>!ql||JSON.stringify(r).toLowerCase().includes(ql);
+    const P=S.plugins.filter(r=>S.favs.has(fkey('p',r.n))&&hit(r)),Sk=S.skills.filter(r=>S.favs.has(fkey('s',r.n))&&hit(r)),C=S.conns.filter(r=>S.favs.has(fkey('c',r.n))&&hit(r));
+    count=P.length+Sk.length+C.length;let first=true;
+    const blk=(t,L,fn)=>{if(!L.length)return'';const x=`<section class="${first?'first':''}"><header class="hd"><div><h2>${t}</h2><p>${L.length} favorito(s)</p></div></header><div class="grid">${L.map(fn).join('')}</div></section>`;first=false;return x};
+    h=blk('Plugins',P,pcard)+blk('Skills',Sk,scard)+blk('Conectores',C,ccard);
+    if(!h)h=`<div class="empty">${S.favs.size?'Nenhum favorito encontrado nessa busca.':'Você ainda não tem favoritos.<br>Clique na ☆ no canto de qualquer card para guardar aqui.'}</div>`}
+  else{let L=S.tools;if(ql)L=L.filter(r=>(r.n+' '+r.d+' '+r.tools.join(' ')).toLowerCase().includes(ql));count=L.length;h=`<section class="first"><div class="hd"><div><h2>Ferramentas (conjuntos)</h2><p>Grupos de ferramentas que o agente pode usar em cada situação.</p></div></div><div class="grid">${L.map(tcard).join('')}</div></section>`}
+  app.innerHTML=h;app.querySelectorAll('article.card[data-k][data-n],.slide[data-k][data-n]').forEach(el=>{if(el.dataset.k!='t')el.insertAdjacentHTML('afterbegin',starBtn(el.dataset.k,el.dataset.n))});const c=document.getElementById('cnt');if(c)c.textContent=count.toLocaleString('pt-BR')+' itens';lazy(app);
+  const hr=document.getElementById('hero');if(hr)hr.onscroll=()=>{const i=Math.round(hr.scrollLeft/hr.clientWidth);[...hr.nextElementSibling.children].forEach((d,j)=>d.classList.toggle('on',i==j))}}
+
+// ======== detail dialog ========
+const SK_FRAG=`Instalar também funciona copiando a pasta da skill`;
+function promptFor(ag,kind,r){const who=ag=='claude'?'Claude Code':'Codex CLI';
+  if(kind=='p'){const env=r.env.length?` Variáveis/chaves necessárias: ${r.env.join(', ')} (me peça cada valor; nunca invente nem grave em arquivos versionados).`:'';
+    const where=ag=='claude'?'a minha configuração do Claude Code (use `claude mcp add` ou edite o .mcp.json / ~/.claude.json) e copie as pastas skills/ para ~/.claude/skills/':'a minha configuração do Codex CLI (use `codex mcp add` ou edite ~/.codex/config.toml na seção [mcp_servers.NOME]) e copie as skills para a pasta de skills do Codex';
+    return`Instale no ${who} o plugin "${r.t}" (${r.n}) do catálogo do Hermes.\n\nOrigem: ${r.rp}${r.sd?` (pasta: ${r.sd})`:''}${r.sh?`\nCommit fixo: ${r.sh}`:''}\n\nPassos:\n1. Faça git clone do repositório, dê checkout no commit acima e entre na pasta do plugin.\n2. Leia o README e os arquivos plugin.yaml / mcp.json / skills/ antes de instalar e me resuma o que o plugin faz e que comandos vai rodar. Pare e espere minha confirmação.\n3. Se houver mcp.json, adicione o servidor MCP em ${where}.\n4. Se for um plugin Python exclusivo do Hermes (sem mcp.json nem skills), me avise que ele não funciona fora do Hermes e não instale nada.${env}\n5. No final, me diga como testar que funcionou e responda em português.`}
+  if(kind=='s'){const dest=ag=='claude'?'~/.claude/skills/':'a pasta de skills do Codex (confirme o caminho correto na documentação do Codex)';
+    return`Instale no ${who} a skill "${r.n}" (fonte: ${r.src}).\n\nIdentificador: ${r.ic||r.n}\n\nPassos:\n1. Baixe a skill (a pasta com SKILL.md) a partir do identificador acima.\n2. Leia o SKILL.md e me resuma o que ela faz e que comandos ou acessos ela usa. Pare e espere minha confirmação.\n3. Copie a pasta da skill para ${dest}.\n4. Diga como testar e responda em português.`}
+  return`Instale no ${who} o servidor MCP "${r.n}" do catálogo de conectores do Hermes.\n\nPassos:\n1. Descubra o comando/URL oficial do servidor (rode \`hermes mcp catalog\` ou consulte a documentação do serviço) e me mostre antes de instalar. Espere minha confirmação.\n2. Adicione o servidor com ${ag=='claude'?'`claude mcp add`':'`codex mcp add` ou ~/.codex/config.toml'}.${r.env&&r.env.length?`\n3. Variáveis necessárias: ${r.env.join(', ')} (me peça cada valor; nunca invente).`:''}\n4. Diga como testar e responda em português.`}
+function instBlocks(kind,r){const blk=(tt,txt)=>`<div class="ib"><div class="it">${tt}</div><pre class="ip">${E(txt)}</pre><button class="cb" data-a="cp">Copiar</button></div>`;
+  const hermes=kind=='p'?'hermes plugins install '+r.n+' --enable':kind=='s'?(r.cmd||('hermes skills install '+(r.ic||r.n))):'hermes mcp install '+r.n;
+  return blk('🟣 Hermes — terminal',hermes)+blk('🟠 Claude Code — cole este prompt no chat',promptFor('claude',kind,r))+blk('⚫ Codex CLI — cole este prompt no chat',promptFor('codex',kind,r))+`<p style="font-size:12px;color:var(--tx3)">⚠️ Os prompts de Claude e Codex são instruções escritas por mim, não comandos oficiais. Itens de comunidade rodam código de terceiros: revise antes de aceitar. Plugins só funcionam no Claude/Codex se forem servidor MCP ou skills.</p>`}
+function openItem(k,n){const dl=document.getElementById('dlg');let h='';
+  if(k=='p'){const r=S.plugins.find(x=>x.n==n);const gal=r.sc.length?`<h4>${r.ss=='readme'?'Imagens do README do autor (podem ser prints ou ilustrações)':'Prints de funcionamento (publicados pelo autor)'}</h4><div class="sh ${r.sc.length<=3?'few':''}">${r.sc.map(h=>`<img data-h="${h}">`).join('')}</div>`:(r.b?`<div class="sh few"><img data-h="${r.b}"></div><p style="font-size:12px;color:var(--tx3)">🔎 O autor não publicou prints de funcionamento, só o banner acima.</p>`:'<p style="font-size:12px;color:var(--tx3)">🔎 O autor não publicou imagens deste plugin.</p>');
+    h=`<button class="x" data-a="close">×</button><h2>${E(r.t)}</h2><div class="meta"><span>${E(r.m)}</span><span class="tag ${r.k}">${TL[r.k]||r.k}</span><span class="tag">${E(PC[pcat(r.c)][0])}</span>${r.s?`<span>★ ${r.s}</span>`:''}<span style="margin-left:auto">${actBtn('p',r)}</span></div>${r.p?`<p class="pt">${E(r.p)}</p>`:''}<h4>O que ele pode fazer</h4><ul class="fl">${sents(r.f||r.p).map(s=>`<li>${E(s)}</li>`).join('')}</ul>${gal}${r.tl.length?`<h4>Ferramentas que o agente ganha (${r.tl.length})</h4><p class="cr">${r.tl.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.hk.length?`<h4>Gatilhos automáticos</h4><p class="cr">${r.hk.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.env.length?`<h4>Precisa configurar</h4><p class="cr">${r.env.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.pl.length?`<h4>Sistemas</h4><p class="cr">${r.pl.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}<h4>Como instalar (copiar e colar)</h4>${instBlocks('p',r)}${r.du?`<p><a data-a="open" data-u="${E(r.du)}">Ver documentação / repositório ↗</a></p>`:''}`}
+  else if(k=='s'){const r=S.skills.find(x=>x.n==n);h=`<button class="x" data-a="close">×</button><h2>${E(r.n)}</h2><div class="meta"><span>${E(r.au||r.src)}</span><span class="tag sh">${E(r.src)}</span><span class="tag">${E(r.cl)}</span><span style="margin-left:auto">${actBtn('s',r)}</span></div><p class="pt">${E(r.d)}</p>${r.o?`<h4>O que ela pode fazer</h4><ul class="fl">${sents(r.o).map(s=>`<li>${E(s)}</li>`).join('')}</ul>`:''}${r.tg.length?`<h4>Marcadores</h4><p class="cr">${r.tg.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.co.length?`<h4>Comandos que ela usa</h4><p class="cr">${r.co.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.env.length?`<h4>Precisa configurar</h4><p class="cr">${r.env.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}${r.pl.length?`<h4>Sistemas</h4><p class="cr">${r.pl.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}<p style="font-size:12px;color:var(--tx3)">Descrição traduzida automaticamente.</p><h4>Como instalar (copiar e colar)</h4>${instBlocks('s',r)}`}
+  else if(k=='c'){const r=S.conns.find(x=>x.n==n);h=`<button class="x" data-a="close">×</button><h2>${E(r.n)}</h2><div class="meta"><span class="tag">Conector MCP</span><span style="margin-left:auto">${actBtn('c',r)}</span></div><p class="pt">${E(r.d)}</p>${r.env.length?`<h4>Precisa configurar</h4><p class="cr">${r.env.map(t=>`<code>${E(t)}</code>`).join('')}</p>`:''}<h4>Como instalar (copiar e colar)</h4>${instBlocks('c',r)}`}
+  else{const r=S.tools.find(x=>x.n==n);h=`<button class="x" data-a="close">×</button><h2>${E(r.n)}</h2><p class="pt">${E(r.d)}</p><h4>Ferramentas incluídas (${r.tools.length})</h4><p class="cr">${r.tools.map(t=>`<code>${E(t)}</code>`).join('')}</p>`}
+  dl.innerHTML=`<div class="dc">${h}</div>`;if(k!='t'){const h2=dl.querySelector('h2');if(h2)h2.insertAdjacentHTML('beforeend',starBtn(k,n))}lazy(dl);if(!dl.open)dl.showModal()}
+
+// ======== actions ========
+function askText(title,ph){return new Promise(res=>{const d=document.createElement('dialog');d.innerHTML=`<div class="dc"><h2 style="font-size:1.1rem">${E(title)}</h2><input id="at" style="width:100%;margin:10px 0;padding:9px 12px;border-radius:8px;border:1px solid var(--st);background:#0b0c0f;color:var(--tx)" placeholder="${E(ph)}"><div style="text-align:right"><button class="btn" id="ac">Cancelar</button> <button class="btn pri" id="ao">OK</button></div></div>`;document.body.appendChild(d);d.showModal();const fin=v=>{d.close();d.remove();res(v)};d.querySelector('#ao').onclick=()=>fin(d.querySelector('#at').value.trim());d.querySelector('#ac').onclick=()=>fin('');d.addEventListener('cancel',()=>fin(''))})}
+async function run(key,fn,okMsg){S.busy.add(key);render();try{await fn();toast(okMsg)}catch(e){toast(e.message,1)}S.busy.delete(key);await refreshInstalled();render();const dl=document.getElementById('dlg');if(dl.open&&dl._k)openItem(dl._k,dl._n)}
+async function doAct(a,el){const n=el.dataset.n;
+  if(a=='pin'){const r=S.plugins.find(x=>x.n==n);if(r.k=='community'&&!(await call('confirm',{text:`"${r.t}" é um plugin de comunidade e roda código de terceiros.\n\nOrigem: ${r.rp}\n\nInstalar mesmo assim?`})))return;
+    run('p:'+n,()=>rpc('plugins.manage',{action:'install',catalog_name:n,enable:true,inspected_sha:r.sh||undefined}),'Plugin instalado: '+r.t)}
+  else if(a=='pup')run('p:'+n,()=>rpc('plugins.manage',{action:'update',name:n}),'Plugin atualizado')
+  else if(a=='sin'){const r=S.skills.find(x=>x.n==n);run('s:'+n,()=>rpc('skills.manage',{action:'install',query:r.ic}),'Skill instalada: '+n)}
+  else if(a=='ccp'){await call('copy',{text:'hermes mcp install '+n});toast('Comando copiado: hermes mcp install '+n)}
+  else if(a=='auto'){try{await rpc('plugins.manage',{action:'auto_update',enable:!S.auto});S.auto=!S.auto;render()}catch(e){toast(e.message,1)}}
+  else if(a=='upall')run('all',()=>rpc('plugins.manage',{action:'update_all'}),'Plugins atualizados')
+  else if(a=='git'){const u=await askText('URL do repositório Git do plugin','https://github.com/usuario/plugin');if(u&&/^https:\/\//.test(u)&&await call('confirm',{text:'Isso roda código de terceiros:\n'+u+'\n\nInstalar?'}))run('git',()=>rpc('plugins.manage',{action:'install',repo:u,enable:true}),'Instalado do Git');else if(u)toast('Use uma URL https://',1)}
+  else if(a=='refresh'){await refreshInstalled();render();toast('Estado atualizado')}
+  else if(a=='webskills'){const q=S.q.trim();if(!q){toast('Digite algo na busca primeiro',1);return}const box=document.getElementById('webres');box.innerHTML='<p class="note">Buscando…</p>';
+    try{const r=await rpc('skills.manage',{action:'search',query:q});box.innerHTML=`<section><div class="hd"><div><h2>Resultados online</h2><p>Descrições em inglês (ainda não traduzidas)</p></div></div><div class="grid">${(r.results||[]).map((x,i)=>`<article class="card" style="--ac:var(${AC[i%7]})"><div class="cp"><h3>${E(x.name)}</h3><div class="ds">${E(x.description)}</div></div><div class="tg"><button class="btn pri abtn" data-a="sinx" data-n="${E(x.name)}">Instalar</button></div></article>`).join('')||'<p class="empty">Nada encontrado.</p>'}</div></section>`}catch(e){box.innerHTML='';toast(e.message,1)}}
+  else if(a=='sinx')run('s:'+n,()=>rpc('skills.manage',{action:'install',query:n}),'Skill instalada: '+n)
+  else if(a=='cp'){const t=el.previousElementSibling.innerText;await call('copy',{text:t});el.textContent='✅ Copiado';setTimeout(()=>el.textContent='Copiar',1500)}
+  else if(a=='open')call('open',{url:el.dataset.u})
+  else if(a=='fav')toggleFav(el.dataset.k,n)
+  else if(a=='close')document.getElementById('dlg').close()}
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-a]');if(a&&a.dataset.a){e.stopPropagation();doAct(a.dataset.a,a);return}
+  if(t.closest('dialog img')&&t.matches('.sh img')){t.classList.toggle('big');t.scrollIntoView({inline:'start',block:'nearest'});return}
+  const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;S.sel=null;S.q='';document.getElementById('q').value='';S.lim=60;render();scrollTo(0,0);return}
+  const mb=t.closest('[data-m]');if(mb){S.mode=mb.dataset.m;S.sel=null;render();return}
+  const ch=t.closest('.chip');if(ch){S.sel=ch.dataset.s||null;S.lim=60;render();return}
+  if(t.id=='mo'){S.lim+=120;render();return}
+  const ca=t.closest('[data-cat]');if(ca){S.mode='c';S.sel=ca.dataset.cat;render();scrollTo(0,0);return}
+  const c=t.closest('[data-n][data-k]');if(c){const dl=document.getElementById('dlg');dl._k=c.dataset.k;dl._n=c.dataset.n;openItem(c.dataset.k,c.dataset.n)}
+  if(t.id=='dlg')t.close()});
+document.getElementById('q').oninput=e=>{S.q=e.target.value;S.lim=60;render()};
+boot();
+</script></html>
